@@ -1,0 +1,14 @@
+:root {
+  --primary: #4f46e5;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
