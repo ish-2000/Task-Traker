@@ -34,14 +34,13 @@ exports.getTasks = async (req, res, next) => {
 // @route   GET /api/tasks/:id
 exports.getTaskById = async (req, res, next) => {
   try {
-    const task = await Task.findById(req.params.id);
+    const task = Task.findById(req.params.id).lean(); // ✅ plain JSON
     if (!task) {
-      res.status(404);
-      throw new Error("Task not found");
+      return res.status(404).json(new ApiResponse(false, "Task not found"));
     }
-    res.status(200).json(new ApiResponse(true, "Task found", task));
+    return res.status(200).json(new ApiResponse(true, "Task found", task));
   } catch (error) {
-    next(error);
+    return next(error);
   }
 };
 
